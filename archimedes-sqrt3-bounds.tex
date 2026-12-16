@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=0.88in,right=0.88in,top=0.9in,bottom=0.85in,headsep=0.3in,footskip=0.45in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{xurl}
+\definecolor{navy}{HTML}{103449}
+\definecolor{teal}{HTML}{006862}
+\definecolor{boxbg}{HTML}{EAF6F3}
+\definecolor{pale}{HTML}{B8CFD3}
+\definecolor{slate}{HTML}{496779}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=teal,urlcolor=teal,pdfauthor={Nicholas Perry},pdftitle={Least starting bounds for sqrt 3 in Archimedes' circle measurement}]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em}
+\linespread{0.985}
+\setlength{\emergencystretch}{1.3em}
+
+\titleformat{\section}{\color{navy}\sffamily\LARGE\bfseries}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{0.9em}{0.5em}
+\newcommand{\head}[1]{\par\needspace{4\baselineskip}\vspace{0.35em}{\color{navy}\sffamily\bfseries #1}\par\vspace{-0.15em}}
+\newcommand{\lab}[1]{\textcolor{teal}{\textbf{#1}}\enspace}
+\newcommand{\src}[1]{\par{\small\color{slate}#1\par}}
+\newtcolorbox{thmbox}{colback=boxbg,colframe=boxbg,boxrule=0pt,arc=0pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,before skip=0.7em,after skip=0.7em}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\setlength{\headheight}{15.5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{navy}{\textbf{History of mathematics}\quad Archimedes and $\sqrt3$}}
+\fancyhead[R]{\small\sffamily\textcolor{slate}{Research draft\quad 16 December 2026}}
+\fancyfoot[L]{\small\sffamily\textcolor{slate}{Nicholas Perry}}
+\fancyfoot[R]{\small\sffamily\textcolor{navy}{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height 0.4pt\hfill}}
+
+\newcommand{\NN}{\mathbb N}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\HH}{\widehat h}
+
+\linespread{0.93}\titlespacing*{\section}{0pt}{0.7em}{0.4em}
+\begin{document}
+{\raggedright\color{navy}\sffamily\bfseries\fontsize{24}{28}\selectfont Least starting bounds for $\sqrt3$ in Archimedes' circle measurement\par}
+\vspace{0.6em}
+Nicholas Perry\qquad\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006-4412-4445}\hfill Independent researcher, Council Bluffs, Iowa
+\vspace{0.3em}
+
+\lab{Abstract.}In \emph{Measurement of a Circle}, Proposition~3, Archimedes starts from $265/153<\sqrt3<1351/780$. This note fixes explicit rules for the rounding and simplification in the 96-gon calculation and asks how small the starting denominators could be. On the outer polygon, keeping the scale and rounding each added radical down in eighths, 153 is the least denominator that reaches $\pi<22/7$, and the three additions are forced. On the inner polygon, rounding up with denominators at most 8 and then 32 and requiring each of the first two denominators to decrease, the least chain is the recorded $1351/780\to1823/240\to1007/66$. Changing one rule lowers each: radicals over 15 let $168/97$ work on the outside, and ninths in the first inner step let $362/209$ rejoin the recorded calculation at $1007/66$. These are optima for a stated model and say nothing about how Archimedes found his bounds.
+
+\section{Could Archimedes have used smaller numbers?}
+In \emph{Measurement of a Circle}, Proposition 3, Archimedes uses
+\[
+ \frac{265}{153}<\sqrt3<\frac{1351}{780}
+ \qquad\text{to prove}\qquad \frac{223}{71}<\pi<\frac{22}{7}.
+\]
+Several methods produce the starting fractions. One recorded by Heath is to put $26-1/51<\sqrt{675}<26-1/52$ and divide by 15. This leaves a different, testable question. Under explicit rules for rounding and simplifying the ratios of the 96-gon proof, how small could the starting denominators be?
+
+\head{A model for the calculation}
+Let $H(z)=z+\sqrt{1+z^2}$. We have $H(\cot\theta)=\cot(\theta/2)$, and the inverse is $J(z)=(z-1/z)/2$ for $z>1$. Start at $v_0=2+p/q$ approximating $\cot(\pi/12)=2+\sqrt3$. Three applications of $H$ yield the ratio for the 96-gon. Downward approximations give $\pi<96/v_3$ by the outer polygon. Upward approximations give $\pi>96/\sqrt{1+v_3^2}$ by the inner polygon.
+
+\head{Outer polygon. Keep the scale $q$ and round down in eighths}
+At a step $a/q$ add a strict lower approximation to $\sqrt{a^2+q^2}$ to the numerator $a$. Keep $q$ throughout. Even with no rounding, success requires
+\[
+ J^3(96\cdot7/22)-2 < p/q <\sqrt3 ,
+\]
+where the superscript means composition. For each $1\le q\le153$, take the integers above the rational lower cutoff times $q$ and at most $\lfloor\sqrt{3q^2}\rfloor$. Only three pairs remain. Taking the largest permitted addition at each step is optimal by monotonicity.
+
+\begin{center}
+\begin{tabular}{rrrl}
+\toprule
+$p/q$ & Best final $a$ in eighths & Best $a$ with each $d\le14$ & $a>96q\cdot7/22$\\
+\midrule
+$168/97$ & $23701/8$ & $308141/104$ & Neither\\
+$239/138$ & $4215$ & $505829/120$ & Neither\\
+$265/153$ & $9347/2$ & $2551795/546$ & Both\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $d$ is the denominator allowed for an added radical. Thus 153 is minimal. In eighths the three additions must be $591+1/8,\ 1172+1/8,\ 2339+1/4$. Decreasing any one by $1/8$ loses at least that much at the finish, enough to fail. If each $d$ may range through 15, the smaller $168/97$ works with additions $4872/13,5945/8,22246/15$.
+
+\src{Sources: Heath [1, pp.~93--98], [2, pp.~51--55]. These are conditional optima for a specified model of the arithmetic. They cannot identify the original discovery method.}
+
+\section{Why 780, and how 209 can replace it}
+\textbf{Inner polygon model.} Start with a reduced upper bound $p/q>\sqrt3$. For $v=a/b$ in lowest terms, round $\sqrt{a^2+b^2}$ strictly upward to a fraction with denominator $d$. Reduce the new ratio completely. On each of the first two steps require its denominator to decrease, as in the recorded changes $780\to240\to66$. Let $d_1\le8$ and $d_2\le32$, which include the historical 4 and 11. Allow an exact finish.
+
+
+\begin{thmbox}
+\lab{Result.}Minimizing the initial denominator, then the next and then the third, selects
+\[
+ \boxed{p/q=1351/780,\qquad v_1=1823/240,\qquad v_2=1007/66.}
+\]
+\end{thmbox}
+
+\head{An exhaustive rational test}
+Write $C=96\cdot71/223$. After two steps $x=v_2$ must satisfy $1+H(x)^2<C^2$. Squaring with the sign check, the exact test is
+\[
+ B=C^2/2-1-x^2>0,\qquad B^2>x^2(1+x^2).
+\]
+The number $M=7629/500$ fails. Monotonicity gives $v_2<M$, $v_1<J(M)$, $p/q<J(J(M))-2$. Exactly 44 reduced upper bounds through $q=780$ remain.
+
+At each step from $a/b$ to a ratio below $L$, try every allowed $d$ and each integer $k$ in
+\[
+ ad+\big\lfloor\sqrt{d^2(a^2+b^2)}\big\rfloor+1\le k<Lbd .
+\]
+Reduce $k/(bd)$ and retain denominators smaller than $b$. With $L=J(M)$, then $L=M$, the finish test leaves only $1351/780$ and $v_1=1823/240$. The full list for $v_2$ is
+\[
+ 2075/136,\qquad 1007/66,\qquad 3433/225,\qquad 1953/128,\qquad 2899/190 .
+\]
+The least denominator is 66. Even the recorded finite finish works, as squaring verifies
+\[
+ \sqrt{1007^2+66^2}<1009+1/6,\quad
+ \sqrt{(2016+1/6)^2+66^2}<2017+1/4<66C.
+\]
+
+\head{Change one rule}
+Allowing ninths in the first step lowers the optimum to 209. Since $362^2-3\cdot209^2=1$, we can start above $\sqrt3$ and rejoin the old calculation exactly.
+\[
+ \frac{780+7268/9}{209}=\frac{752}{99},\qquad
+ \frac{752+1517/2}{99}=\frac{1007}{66}.
+\]
+Keeping $d_1\le8$ but allowing $d_2=33$ gives minimum 657 via $1138/657,\ 1109/146,\ 1007/66$. The denominator limits matter on both steps.
+
+\src{The exact enumeration in \texttt{verify\_archimedes.py} uses integer square roots and rational arithmetic. The independent historical question of how Archimedes found his bounds remains open.}
+
+\section*{References}
+{\small\begin{enumerate}\setlength{\itemsep}{1pt}
+\item T.~L.~Heath, \emph{The Works of Archimedes}, Cambridge, 1897, pp.~93--98.
+\item T.~L.~Heath, \emph{A History of Greek Mathematics}, vol.~II, Oxford, 1921, pp.~51--55.
+\end{enumerate}\par}
+
+{\footnotesize\sffamily\textcolor{slate}{Prepared with AI assistance in the research, writing and code. Independent review is pending.}}
+
+\end{document}
