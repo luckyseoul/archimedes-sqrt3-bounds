@@ -2,6 +2,8 @@
 
 Research note, 16 December 2026 · [PDF](archimedes-sqrt3-bounds.pdf) · [LaTeX source](archimedes-sqrt3-bounds.tex)
 
+DOI: [10.5281/zenodo.25310048](https://doi.org/10.5281/zenodo.25310048)
+
 **Draft. The arguments have not been peer reviewed.**
 
 ## Credit
@@ -54,3 +56,7 @@ Python 3.10 or later, standard library only.
 cd scripts && python3 verify_archimedes.py
 python3 independent/archimedes_check.py
 ```
+
+## Cite
+
+Nicholas Perry, *Least starting bounds for √3 in Archimedes' circle measurement*, research note, Zenodo, 2026. doi:[10.5281/zenodo.25310048](https://doi.org/10.5281/zenodo.25310048)
